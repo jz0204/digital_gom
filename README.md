@@ -1,10 +1,55 @@
 # Gulf Explorer
 
-An interactive map and 3D ocean atlas for the Gulf of Mexico. The map opens full width with U.S. river gauges, a GCOOS estuary sensor, and port cargo. **Explore Nueces estuary** takes you from the river to the delta. **Get data here** retrieves the observations, surveys, port statistics, or modeled water column for a geographic area and date range. [Open the portable viewer](index.html)
+Gulf Explorer is an interactive map and 3D ocean atlas of the Gulf of Mexico. Compare USGS river flow with GCOOS estuary measurements, draw a cross-section through the water column, or select an area to download its observations and model data.
 
-The Nueces view uses a georeferenced USGS topographic map for local navigation. Instrument readings and annual cargo retain their own observation and reporting dates. [View the Nueces map](research/nueces-coastal-map.png) · [USGS The National Map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer)
+![Gulf Explorer’s opening map shows the deep central basin, shallow continental shelves, and river, estuary and port markers along the U.S. Gulf Coast.](research/gulf-map-preview.png)
+
+On the opening map, select a triangle for river discharge, a square for the Nueces Delta sensor, or a diamond for annual port cargo. **Get data here** opens the area and date filters. [Run the atlas](#run-the-atlas) · [See the 3D cutaway](#cut-through-the-3d-gulf) · [Data sources](#data-and-research)
+
+## Run the atlas
+
+From the repository root, start the Python server. It uses only the standard library.
+
+```sh
+python tools/serve.py
+```
+
+Open `http://127.0.0.1:4173/` in your browser. Choose **Latest coastal observations** for the eight USGS, GCOOS and NOAA feeds. Select a station to see its observation time and quality flag. The server caches provider responses for five minutes. During an outage, the viewer shows the last saved reading or explains that none is available.
+
+For offline use, choose **Download raw file** on GitHub and open the saved `index.html` in your browser. The file includes the historical replay, station snapshots, field notes, and data exports. A static server can serve the same file. Live refresh from a static page depends on each provider’s browser access policy. [Portable viewer file](index.html)
+
+## Cut through the 3D Gulf
+
+Choose **Hurricane Laura · 2020 replay → 3D basin → Cut basin**. Drag to orbit the shelf and slope. The cut face shows how water temperature changes with depth in the Hybrid Coordinate Ocean Model (HYCOM).
+
+![Oblique 3D cutaway of the Gulf showing seafloor relief, an A–B temperature section through the water, and the storm track above.](research/gulf-basin-cut.png)
+
+*Atlas export from August 28, 2020 at 12:00 UTC. The seafloor uses 32× vertical exaggeration. The separate temperature scale runs from 4 to 32 °C.*
+
+### Compare a cross-section with glider observations
+
+Choose **Section → Draw transect** and click two points on the map. This 681 km line runs from the Texas shelf into the deep Gulf. The chart follows the same line from left to right. Its colors show modeled temperature, and its outlined points show measurements from the Texas A&M *Stommel* glider within 25 km of the section on the same UTC day.
+
+![A line from the Texas shelf into the Gulf is linked to a temperature-by-depth chart below the map. A cursor crosses a column of glider samples about 252 km along the line.](research/gulf-water-column.png)
+
+*August 26, 2020. At the cursor, HYCOM gives 11.95 °C at 412 m. Select **Section CSV** to download the model values and nearby glider samples with their source coordinates, depths, and times.*
+
+<details>
+<summary>Watch the eight-day Hurricane Laura surface replay (animated GIF)</summary>
+
+![Eight daily maps from August 22 through 29, 2020 showing changing Gulf surface temperatures and Hurricane Laura’s track advancing toward Louisiana.](research/laura-surface-replay.gif)
+
+Each frame shows one day of NOAA’s sea surface temperature analysis (OISST). The orange line follows the National Hurricane Center’s best track through the selected time. To inspect a day yourself, open **Surface → Layers → Surface temperature** in the Laura replay and use the date slider.
+
+</details>
 
 ## How the river, Gulf and economy connect
+
+Choose **Coastal connections · 2023 → Explore Nueces estuary** to follow the Nueces River from the USGS gauge near Mathis to the GCOOS sensor in the delta. The port diamond locates the Corpus Christi reporting district on the USGS topographic map. [USGS The National Map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer)
+
+![Map of the Nueces River, its delta sensor and the Corpus Christi port district. The June 15 inspector shows separate plots for upstream flow and delta salinity.](research/nueces-coastal-map.png)
+
+*On June 15, 2023, the upstream gauge averaged 354.32 ft³/s across 93 readings. The delta sensor averaged 1.52 on the practical salinity scale across 23 readings. The cargo figure below the charts covers the full calendar year.*
 
 An estuary manager can ask how the salinity measured in the Nueces Delta varied as discharge changed upstream near Mathis. Both instruments have UTC timestamps. Their published locations are about 33 km apart in a straight line. In June 2023, the gauge supplied 2,823 instantaneous flow readings. The delta sensor supplied 585 passing salinity readings and 614 passing temperature readings. Flow and salinity overlap on 26 of the 30 days. Open the daily table and select June 30 to inspect a day with flow and a gap in salinity. Tides, diversions, wind, and water travel time can all affect this comparison.
 
@@ -19,19 +64,7 @@ The nearby Corpus Christi port district handled **189,775,751 tons** in calendar
 
 The atlas keeps a compact copy of each source for offline use. It performs spatial filtering and time matching when someone requests a subset. Current sensor readings refresh independently through a cached relay. A port reporting-year update and a new model archive can follow their own release schedules. Provider requests and selection rules accompany the downloadable data. **Python requests for coastal sources** downloads a standard-library script that fetches the native USGS, GCOOS and USACE responses for the selected sites and times. The local map uses the published downstream mainstem and bay outlines to locate the instruments. [USGS NLDI](https://api.water.usgs.gov/nldi/) · [Census TIGERweb hydrography](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer)
 
-## Run the atlas
-
-Download `index.html` and open it in a browser that permits local HTML, or run the following command from the repository for the full observation service.
-
-```sh
-python tools/serve.py
-```
-
-The server prints the local host and port (4173 by default). It uses the Python standard library. Its read-only relay refreshes eight fixed feeds from USGS, GCOOS and NOAA and caches responses for five minutes. Source timestamps and quality information appear in the station inspector. The latest view retains the last available reading during an upstream outage. A river gauge with no saved recent reading shows an explicit empty state.
-
-The portable HTML contains the assets for the entire historical replay, the measurement snapshots, and the field notes. It can also be hosted on a static web server. In static mode the viewer attempts direct provider requests for updates. Browser cross-origin policy can limit those requests.
-
-## Explore
+## Map controls and exports
 
 - **Coastal connections.** Select a river triangle, estuary square, or port diamond. The bottom legend identifies each symbol. Open **Layers → Browse features** to select the same records with a keyboard. The Nueces comparison uses two individually scaled charts and a daily values table.
 - **Get data here.** Use the map extent, draw opposite corners, or type geographic bounds. Dates are inclusive. Depth filters apply to the glider and the model. Sensors, paired daily measurements, annual ports, and surveys export as separate CSVs. The HYCOM export is a CF-1.8 NetCDF classic file covering the selected grid centers, times and depths, including temperature, salinity, and both current components. **Share selection** restores these filters. **Download sources & query** saves a JSON manifest. Historical downloads use the bundled snapshots. A shared latest-station query reflects the readings available when it is reopened.
