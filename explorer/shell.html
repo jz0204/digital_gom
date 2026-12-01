@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><meta name="theme-color" content="#0b2333"><title>Gulf Explorer · Ocean Atlas</title><style>/*ATLAS_CSS*/</style></head>
+<body>
+<a class="skip-map" href="#viewport">Skip to map</a>
+<header class="mast">
+  <h1 class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M2 18C10 17 10 4 21 6s8 16 17 17M2 24C11 23 13 11 21 12s8 16 17 17M2 30C13 29 14 17 21 18s7 14 16 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>Gulf Explorer</h1>
+  <label class="sr" for="mode">Map collection</label><select id="mode"><option value="coast">Coastal connections · 2023</option><option value="replay">Hurricane Laura · 2020 replay</option><option value="latest">Latest coastal observations</option></select>
+  <button id="getData" aria-haspopup="dialog"><i data-ico="download"></i> Get data here</button>
+</header>
+<main class="workspace">
+<aside class="sidebar" id="sidebar" aria-label="Map layers" hidden>
+  <div class="sidehead"><h2>Map layers</h2><button id="closeLayers" class="icon" aria-label="Close layers">×</button></div>
+  <section class="sideblock"><h2>Ocean field</h2><div id="fields" role="group" aria-label="Ocean field"></div></section>
+  <section class="sideblock"><h2>Map overlays</h2><div id="overlays"></div></section>
+  <section class="sideblock" id="fishControls" hidden><label for="season">Survey season</label><select id="season"><option value="all">All 2024 survey dates</option><option value="summer">June–July 2024</option><option value="fall">October–November 2024</option></select><label class="filter"><input type="checkbox" id="effort">30-minute tows with BIO data</label><span class="inspect-meta" id="fishCount"></span></section>
+  <section class="sideblock" id="waterControls"><div class="row"><label for="depth">Depth slice</label><output id="depthOut">0 m</output></div><input id="depth" type="range" min="0" max="13" value="0"><div class="range-ends"><span>Surface</span><span>5,000 m</span></div>
+  <div id="threeControls" hidden><div class="row"><label for="exag">Vertical scale</label><output id="exagOut">32×</output></div><input id="exag" type="range" min="1" max="70" value="32"><div class="row"><label for="opacity">Water opacity</label><output id="opacityOut">24%</output></div><input id="opacity" type="range" min="0" max="85" value="24"></div></section>
+  <section class="sideblock" id="compareControls" hidden><label for="compare">Compare field with</label><select id="compare"></select></section>
+  <div class="sidefoot"><span id="footHint"></span><div class="drawer-links"><button id="sourcesBtn">Data sources</button><button id="notesNav">Field notes</button></div></div>
+</aside>
+<section class="visual" aria-label="Gulf visualization">
+ <div id="viewport" tabindex="0" role="region" aria-label="Interactive Gulf map. Arrow keys pan, plus and minus zoom. Select a feature here or use Layers, then Browse features.">
+ <canvas id="map"></canvas><div id="three"></div><canvas id="marks"></canvas>
+ <div class="maphead"><button id="layerBtn" class="map-btn" aria-controls="sidebar" aria-expanded="false"><i data-ico="layers"></i> Layers</button><div class="views" role="group" aria-label="View"><button data-view="map" class="on"><i data-ico="map"></i> Surface</button><button data-view="basin"><i data-ico="cube"></i> 3D basin</button><button data-view="section"><i data-ico="slice"></i> Section</button></div></div>
+ <div id="areaHint" class="map-message" hidden><span id="areaPrompt"></span> <button id="cancelArea" class="inspect-link">Cancel</button></div>
+ <div id="tourLabel" class="map-message" hidden></div><div id="sectionTools" hidden><button id="drawCut" class="map-btn">Draw transect</button><button id="gliderCut" class="map-btn">Follow glider</button></div>
+ <div id="navtools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="home" aria-label="Reset camera" title="Reset camera"><i data-ico="home"></i></button><button id="exportMap" aria-label="Download view as PNG" title="Download view as PNG"><i data-ico="download"></i></button></div>
+ <div class="legend" id="fieldLegend"><div id="legendName"></div><div id="legendBar"></div><div class="legendTicks" id="legendTicks"></div><div id="cutKey" hidden></div></div>
+ <div class="legend hydro-key" id="hydroLegend" hidden><b></b> Nueces River mainstem</div>
+ <div id="scale"></div><div id="coord" class="mono"></div><div id="localCredit" hidden>USGS The National Map · Census TIGERweb</div>
+ <section id="inspector" aria-label="Selected map feature" hidden><div class="inspect-head"><span id="inspectKind"></span><button id="closeInspect" aria-label="Close feature">×</button></div><div id="inspectContent"></div></section>
+ </div>
+ <div id="sectionPane" hidden><div class="section-head"><strong>Water column</strong><label for="sectionField" class="sr">Section field</label><select id="sectionField"><option value="water_temp">Temperature · °C</option><option value="salinity">Salinity · PSU</option></select><button class="inspect-link" id="getSection">Section CSV</button><span class="sec-key" id="sectionKey"></span><span id="sectionInfo"></span></div><canvas id="curtain" tabindex="0" aria-label="Section through the Gulf. Move pointer or use arrow keys to inspect."></canvas><div id="sectionRead"></div></div>
+ <div class="timeline" id="timeline"><div class="time-top"><div class="time-title"><span class="tiny">EVENT REPLAY</span><strong id="dateLabel"></strong></div><button id="guided"><i data-ico="route"></i> Guided replay</button></div><div class="scrub"><button id="play" class="play" aria-label="Play event"><i data-ico="play"></i></button><div class="time-line"><label for="time" class="sr">Replay date</label><input type="range" min="0" max="7" value="3" id="time"><div class="dates" id="dates"></div></div><span class="utc mono">12:00 UTC</span></div></div>
+ <div id="livebar" class="timeline" hidden><div><span class="tiny">OBSERVATION FEEDS</span><strong>Latest station readings</strong><small id="liveStatus"></small></div><button id="refresh"><i data-ico="refresh"></i> Refresh</button></div>
+ <div id="coastbar" class="timeline"><div class="coast-period"><span class="tiny">COASTAL OBSERVATIONS</span><strong>June 2023</strong></div><div class="coast-key"><span><b class="river-key"></b>USGS flow</span><span><b class="estuary-key"></b>GCOOS sensor</span><span><b class="port-key"></b>Annual cargo</span></div><button id="focusCoast" class="note-action">Explore Nueces estuary <span aria-hidden="true">→</span></button></div>
+</section></main>
+<dialog id="dataDialog" aria-labelledby="dataTitle"><div class="data-head"><h2 id="dataTitle">Get data here</h2><button id="closeData" class="icon" aria-label="Close data selection">×</button></div>
+ <form id="queryForm">
+  <div class="area-actions"><button type="button" id="useExtent">Use map extent</button><button type="button" id="drawArea">Draw area</button></div>
+  <details id="boundsDetails"><summary>Geographic bounds</summary><div class="bounds-fields">
+   <label>West °<input id="qWest" type="number" step="any" min="-180" max="180" required></label><label>East °<input id="qEast" type="number" step="any" min="-180" max="180" required></label>
+   <label>South °<input id="qSouth" type="number" step="any" min="-90" max="90" required></label><label>North °<input id="qNorth" type="number" step="any" min="-90" max="90" required></label>
+  </div></details>
+  <label class="sr" for="qPeriod">Choose a data period</label><select id="qPeriod"><option value="">Choose a data period…</option><option value="coast">River, estuary &amp; cargo · June 2023</option><option value="replay">Glider &amp; model · August 2020</option><option value="fish">Fisheries surveys · June–November 2024</option><option value="latest">Recent station readings</option></select>
+  <div class="query-dates"><label>From<input type="date" id="qFrom" required></label><label>Through<input type="date" id="qTo" required></label></div>
+  <details><summary>Water-column depth</summary><div class="bounds-fields"><label>Min depth (m)<input id="qMin" type="number" min="0" step="any" value="0" required></label><label>Max depth (m)<input id="qMax" type="number" min="0" step="any" value="5000" required></label></div><small>Applies to glider profiles and HYCOM cells.</small></details>
+ </form><p id="queryStatus" role="status"></p><div id="dataResults"></div>
+ <div class="share-row"><button id="shareData" class="inspect-link">Share selection</button><button id="manifestData" class="inspect-link">Download sources &amp; query</button><button id="pythonData" class="inspect-link" hidden>Python requests for coastal sources</button></div><label id="shareWrap" hidden>Selection link<input id="shareLink" readonly></label>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialogType"><div class="dialog-head"><span id="dialogType" class="tiny"></span><button id="closeDialog" class="icon" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+<div id="mapStatus" class="sr" role="status"></div>
+<script id="atlasData" type="application/json">ATLAS_DATA</script><script>/*THREE_LIB*/</script><script>/*ATLAS_JS*/</script></body></html>

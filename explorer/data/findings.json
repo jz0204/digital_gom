@@ -1,0 +1,127 @@
+{
+  "closestKm": 211.1,
+  "closestTime": "2020-08-26T18:31:38Z",
+  "trackMatches": 56,
+  "satMatches": 0,
+  "satBias": null,
+  "minTempDepth": 10.8,
+  "seasons": [
+    {
+      "label": "June\u2013July",
+      "stations": 348,
+      "complete": 311,
+      "codesMedian": 33.0
+    },
+    {
+      "label": "October\u2013November",
+      "stations": 242,
+      "complete": 230,
+      "codesMedian": 30.0
+    }
+  ],
+  "profiles": 61,
+  "samples": 10037,
+  "bins": [
+    {
+      "lo": 0,
+      "hi": 25,
+      "n": 54,
+      "obs": 30.56,
+      "model": 30.4,
+      "bias": -0.2,
+      "abs": 0.2
+    },
+    {
+      "lo": 25,
+      "hi": 75,
+      "n": 57,
+      "obs": 26.98,
+      "model": 27.12,
+      "bias": 0.23,
+      "abs": 0.34
+    },
+    {
+      "lo": 75,
+      "hi": 150,
+      "n": 57,
+      "obs": 21.64,
+      "model": 21.99,
+      "bias": 0.15,
+      "abs": 0.31
+    },
+    {
+      "lo": 150,
+      "hi": 300,
+      "n": 57,
+      "obs": 16.74,
+      "model": 16.95,
+      "bias": 0.52,
+      "abs": 0.52
+    },
+    {
+      "lo": 300,
+      "hi": 500,
+      "n": 57,
+      "obs": 12.1,
+      "model": 12.23,
+      "bias": 0.04,
+      "abs": 0.13
+    },
+    {
+      "lo": 500,
+      "hi": 800,
+      "n": 61,
+      "obs": 10.22,
+      "model": 10.14,
+      "bias": -0.14,
+      "abs": 0.29
+    }
+  ],
+  "medianKm": 15.2,
+  "maxHours": 12.0,
+  "fish": 590,
+  "tows30": 575,
+  "usable": 547,
+  "daily": [
+    {
+      "day": "2020-08-22",
+      "n": 5,
+      "temp": 30.58
+    },
+    {
+      "day": "2020-08-23",
+      "n": 4,
+      "temp": 30.64
+    },
+    {
+      "day": "2020-08-24",
+      "n": 7,
+      "temp": 30.66
+    },
+    {
+      "day": "2020-08-25",
+      "n": 9,
+      "temp": 30.6
+    },
+    {
+      "day": "2020-08-26",
+      "n": 8,
+      "temp": 30.55
+    },
+    {
+      "day": "2020-08-27",
+      "n": 8,
+      "temp": 30.51
+    },
+    {
+      "day": "2020-08-28",
+      "n": 8,
+      "temp": 30.47
+    },
+    {
+      "day": "2020-08-29",
+      "n": 5,
+      "temp": 30.52
+    }
+  ]
+}
